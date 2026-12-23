@@ -36,6 +36,16 @@ type ParallaxComponentProps = {
   /** Product cut-out, positioned by CSS on the floor line of `scene`. */
   product: ParallaxImage;
   /**
+   * Phone-only replacement for `scene`, on its own pixel grid (a portrait
+   * 9:16 photo, not derived from `scene`). When given, phones (< md) render
+   * this instead of `scene`, sized/positioned independently — `product`
+   * (the same cut-out desktop uses) is placed on top of it by eye rather
+   * than sharing one frame, since the two photos don't share a grid.
+   * Desktop is untouched either way: it always renders `scene` + `product`
+   * through the exact same classes as when this prop is omitted.
+   */
+  mobileScene?: ParallaxImage;
+  /**
    * Desktop (md+) pair on one pixel grid: `scene` is a finished photo that
    * already shows the product in the room; `product` is that same product cut
    * out of it, same size, transparent elsewhere. Both are cropped by
@@ -104,6 +114,29 @@ const sceneFrame =
 // between a narrow phone and a wide desktop.
 const productFrame =
   "pointer-events-none absolute inset-x-0 top-[30svh] h-auto w-full object-contain object-bottom will-change-transform md:top-[22svh] md:h-[78svh]";
+// When `mobileScene` is given, phones and desktop render through two
+// completely separate <img> pairs (one hidden on each side) instead of one
+// shared responsive class string — see the `md:hidden` / `hidden md:block`
+// split below. These two constants are the desktop half of that split,
+// copied verbatim from the effective (md:-resolved) classes above, so
+// desktop is pixel-identical whether or not `mobileScene` is passed.
+const desktopSceneOnly =
+  "pointer-events-none absolute inset-x-0 top-0 h-[100svh] w-full object-cover object-bottom will-change-transform";
+const desktopProductOnly =
+  "pointer-events-none absolute inset-x-0 top-[22svh] h-[78svh] w-full object-contain object-bottom will-change-transform";
+// Phone half of the split: the 9:16 photo covers the screen edge-to-edge
+// (it's already close to a phone's own aspect ratio, so object-cover only
+// trims a little off each side — both lam-gỗ screens stay in frame). The
+// altar isn't on the same pixel grid as this photo, so it's placed by eye:
+// centred, width fixed as a multiple of the viewport so it reads as roughly
+// the same size as on desktop, sitting just inside the gap between the two
+// screens; the top offset was measured against this specific photo's floor
+// line (see git history for the pixel-sampling that produced it) so the
+// altar's legs land right on the baseboard, not floating or sunk into it.
+const mobileSceneFrame =
+  "pointer-events-none absolute inset-0 h-[100svh] w-full object-cover object-center will-change-transform";
+const mobileProductFrame =
+  "pointer-events-none absolute left-1/2 top-[22svh] h-auto w-[201vw] max-w-none -translate-x-1/2 object-contain will-change-transform";
 // Phone pair: 4:3 photo at 230% of the frame width, centred.
 const phonePhoto =
   "absolute left-[-65%] top-[33%] h-auto w-[230%] max-w-none";
@@ -113,6 +146,7 @@ const phoneEdgeFade =
 export function ParallaxComponent({
   scene,
   product,
+  mobileScene,
   desktop,
   phone,
   mid,
@@ -194,13 +228,22 @@ export function ParallaxComponent({
             must match the approved build exactly, so it can't just be made
             taller — see sceneFrame above); this backdrop is tall enough to
             cover that entire gap, so bg-ink is never revealed underneath. */}
+        {!phone && mobileScene && (
+          <img
+            src={mobileScene.src}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[220svh] w-full scale-125 object-cover object-top blur-3xl will-change-transform md:hidden"
+          />
+        )}
         {!phone && (
           <img
             src={scene.src}
             alt=""
             aria-hidden="true"
             loading="lazy"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[220svh] w-full scale-125 object-cover object-top blur-3xl will-change-transform"
+            className={`pointer-events-none absolute inset-x-0 top-0 h-[220svh] w-full scale-125 object-cover object-top blur-3xl will-change-transform ${mobileScene ? "hidden md:block" : ""}`}
           />
         )}
         <div className="absolute inset-0">
@@ -221,6 +264,25 @@ export function ParallaxComponent({
                   style={{ maskImage: phoneEdgeFade, WebkitMaskImage: phoneEdgeFade }}
                 />
               </div>
+            ) : mobileScene ? (
+              <>
+                <img
+                  src={mobileScene.src}
+                  alt={mobileScene.alt ?? ""}
+                  loading="eager"
+                  fetchPriority="high"
+                  data-parallax-layer="1"
+                  className={`${mobileSceneFrame} md:hidden`}
+                />
+                <img
+                  src={scene.src}
+                  alt={scene.alt ?? ""}
+                  loading="eager"
+                  fetchPriority="high"
+                  data-parallax-layer="1"
+                  className={`${desktopSceneOnly} ${sceneClassName} hidden md:block`}
+                />
+              </>
             ) : (
               <img
                 src={scene.src}
@@ -284,6 +346,23 @@ export function ParallaxComponent({
                   className={phonePhoto}
                 />
               </div>
+            ) : mobileScene ? (
+              <>
+                <img
+                  src={product.src}
+                  alt={product.alt ?? ""}
+                  loading="eager"
+                  data-parallax-layer="4"
+                  className={`${mobileProductFrame} drop-shadow-[0_24px_30px_rgba(40,20,10,0.45)] md:hidden`}
+                />
+                <img
+                  src={product.src}
+                  alt={product.alt ?? ""}
+                  loading="eager"
+                  data-parallax-layer="4"
+                  className={`${desktopProductOnly} drop-shadow-[0_24px_30px_rgba(40,20,10,0.45)] hidden md:block`}
+                />
+              </>
             ) : (
               /* Same box as the scene (layer 1) on phones — full width, same
                  natural size, so the two line up. On desktop it gets its own

@@ -48,15 +48,17 @@ export default function HomeContent() {
   return (
     <main className="bg-linen-80 text-ink-80">
       {/* 1 — Signature parallax hero (kept instead of a slideshow).
-          Single scene/product pair (no desktop/phone variants) — the two-wall
-          lam-gỗ room photo frames the altar the same way at every width, so
-          there is nothing to re-align between breakpoints. */}
+          `scene` + `product` (desktop) are one pixel-aligned pair, unchanged.
+          `mobileScene` is a separate 9:16 photo approved for phones — the
+          altar isn't on its grid, so ParallaxComponent places it by eye
+          instead of sharing a frame with the desktop pair. */}
       <ParallaxComponent
         title="Cội Nguồn"
         // Solid antique gold + soft warm shadow so it lifts off the wall
         titleClassName="font-normal text-[#C2913F] whitespace-nowrap text-[clamp(3.5rem,17vw,16.5rem)] [text-shadow:0_2px_0_rgba(90,55,15,0.35),0_6px_24px_rgba(50,28,6,0.45)]"
         scene={{ src: "/images/parallax/room-empty-v3.webp" }}
         product={{ src: "/images/parallax/altar-cutout-v3.webp", alt: ALTAR_ALT }}
+        mobileScene={{ src: "/images/parallax/room-empty-mobile-v3.webp" }}
       >
         <div className="mx-auto max-w-2xl space-y-8 text-center">
           <Eyebrow className="text-gold">Where Heritage Lives · Nơi cội nguồn ở lại</Eyebrow>
