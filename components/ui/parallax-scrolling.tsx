@@ -82,13 +82,24 @@ const frameBase =
 // top offsets keep each scene's floor line above the fold at load
 const phoneFrame = `${frameBase} top-[-34.8svh]`;
 const desktopTopDefault = "top-[-40.8svh]";
-// Scene + product share one true-to-aspect-ratio frame so the altar cut-out
-// always lines up with the room, on every breakpoint: full width on phones
-// (object-fit would otherwise zoom past the two lam-gỗ screens either side of
-// the altar), height-capped and letterboxed on wide desktops (object-fit would
-// otherwise crop the top of the altar on ultrawide screens). Never cropped.
-const roomFrame =
-  "pointer-events-none absolute left-0 right-0 top-[30svh] mx-auto h-auto w-full object-contain will-change-transform md:inset-0 md:top-auto md:m-auto md:h-[78svh] md:w-auto md:max-w-full";
+// Scene + product are both anchored with an explicit `top` + `height` — never
+// `inset-0` combined with `top-auto`/`margin:auto`, which resolves against
+// the *whole* stage (header + content, ~200svh) and pushes both images
+// below the fold. `top` here is always relative to the stage's own top edge,
+// so at scrollY 0 both layers sit inside the first 100svh no matter how tall
+// the stage is overall.
+//
+// Phones: full width via object-contain (object-fit would otherwise zoom past
+// the two lam-gỗ screens either side of the altar) — natural height, so there
+// is no forced box to letterbox.
+// Desktop: the room is a backdrop, so it covers the full first screen
+// edge-to-edge (cropping the sides is fine, there's no black gap); the altar
+// is never cropped (object-contain) and sits in a shorter, lower box so the
+// title always has clear wall above it.
+const sceneFrame =
+  "pointer-events-none absolute inset-x-0 top-[30svh] h-auto w-full object-contain object-bottom will-change-transform md:top-0 md:h-[100svh] md:object-cover";
+const productFrame =
+  "pointer-events-none absolute inset-x-0 top-[30svh] h-auto w-full object-contain object-bottom will-change-transform md:top-[22svh] md:h-[78svh]";
 // Phone pair: 4:3 photo at 230% of the frame width, centred.
 const phonePhoto =
   "absolute left-[-65%] top-[33%] h-auto w-[230%] max-w-none";
@@ -156,8 +167,12 @@ export function ParallaxComponent({
   const phoneOnly = desktop ? "md:hidden" : "";
   const desktopFrame = `${frameBase} ${desktop?.topClassName ?? desktopTopDefault}`;
 
+  // Warm cream backdrop on phones — the room photo doesn't fill the narrow
+  // frame edge-to-edge, so whatever shows past it must not be black.
+  // Desktop's object-cover scene already fills the screen, so bg-ink there
+  // is covered and never actually visible.
   return (
-    <div ref={rootRef} className="relative w-full overflow-hidden bg-ink text-linen">
+    <div ref={rootRef} className="relative w-full overflow-hidden bg-[#f5efe4] text-linen md:bg-ink">
       {/* Stage: spans header + content so the scene shows through the card.
           `isolate` keeps the layers' z-index (title 20, fade 30) inside the
           stage, below the z-10 content section that follows it. */}
@@ -189,7 +204,7 @@ export function ParallaxComponent({
                 loading="eager"
                 fetchPriority="high"
                 data-parallax-layer="1"
-                className={`${roomFrame} ${sceneClassName} ${phoneOnly}`}
+                className={`${sceneFrame} ${sceneClassName} ${phoneOnly}`}
               />
             )}
             {desktop && (
@@ -246,14 +261,16 @@ export function ParallaxComponent({
                 />
               </div>
             ) : (
-              /* Same frame as the scene (layer 1) above, pixel-for-pixel, so the
-                 cut-out altar lands exactly where the room photo expects it. */
+              /* Same box as the scene (layer 1) on phones — full width, same
+                 natural size, so the two line up. On desktop it gets its own
+                 shorter, lower box (see productFrame) so it never crops and
+                 always leaves clear wall above it for the title. */
               <img
                 src={product.src}
                 alt={product.alt ?? ""}
                 loading="eager"
                 data-parallax-layer="4"
-                className={`${roomFrame} drop-shadow-[0_24px_30px_rgba(40,20,10,0.45)] ${phoneOnly}`}
+                className={`${productFrame} drop-shadow-[0_24px_30px_rgba(40,20,10,0.45)] ${phoneOnly}`}
               />
             )}
         </div>
