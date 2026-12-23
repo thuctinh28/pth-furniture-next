@@ -149,7 +149,7 @@ export function HeroSection() {
           <div className="flex items-center gap-4 my-10">
             <div className="h-px w-12 bg-gold" />
             <span className="font-sans text-[0.6rem] tracking-[0.3em] text-gold uppercase">
-              Hội An · Est. 2018
+              Đồng Nai · Việt Nam
             </span>
           </div>
 

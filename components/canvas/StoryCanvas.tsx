@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useRef, useEffect } from "react";
+import { Suspense, useRef, useEffect, useMemo } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   useGLTF,
@@ -121,7 +121,7 @@ function LatticePlane() {
 function WoodDust() {
   const count = 120;
   const meshRef = useRef<THREE.InstancedMesh>(null);
-  const dummy = new THREE.Object3D();
+  const dummy = useMemo(() => new THREE.Object3D(), []);
 
   useEffect(() => {
     if (!meshRef.current) return;
@@ -137,7 +137,7 @@ function WoodDust() {
       meshRef.current.setMatrixAt(i, dummy.matrix);
     }
     meshRef.current.instanceMatrix.needsUpdate = true;
-  }, []);
+  }, [dummy]);
 
   useFrame((_, delta) => {
     if (!meshRef.current) return;

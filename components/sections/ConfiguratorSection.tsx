@@ -226,9 +226,6 @@ export function ConfiguratorSection() {
                   {arStatus === "checking" ? "Launching AR..." : t("viewInAR")}
                 </MagneticButton>
               )}
-              <MagneticButton variant="ghost" className="w-full justify-center">
-                {t("addConfigToCart")}
-              </MagneticButton>
               <div className="flex gap-3">
                 <MagneticButton variant="ghost" className="flex-1 justify-center text-xs">
                   {t("saveConfig")}

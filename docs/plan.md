@@ -9,20 +9,7 @@ Cập nhật: 22/12/2026. Lộ trình được sắp xếp theo đúng thứ t�
 
 **Công nghệ đang dùng:** Next.js 14.2 (App Router), React 18, TypeScript, Tailwind CSS 3, next-intl (2 ngôn ngữ `/en` và `/vi`), zustand (lưu trạng thái), GSAP + Lenis (hiệu ứng cuộn), Framer Motion, Three.js / React Three Fiber và model-viewer (3D, AR), Radix UI (dialog, tooltip).
 
-**Các trang có thật:**
-- `/[locale]`: trang chủ (đang được chuyển sang bản trang chủ mới `home-preview`, xem Phase 0).
-- `/[locale]/home-preview`: bản trang chủ mới (hero parallax nhiều lớp, dải sản phẩm "New Arrivals", 4 ô danh mục, phần xưởng, phần tư vấn, thanh kéo so sánh trước/sau, 3 cam kết, Journal).
-- `/[locale]/parallax`: trang demo hiệu ứng parallax.
-
-**Chưa có:**
-- Chưa có trang con nào khác. Menu và chân trang trỏ tới `/collections`, `/craftsmanship`, `/configure`, `/story`, `/contact`, `/shipping`, `/returns`, `/privacy`, `/terms`... nhưng các trang này chưa tồn tại.
-- Chưa có trang chi tiết sản phẩm, trang danh mục, giỏ hàng, tài khoản hay trang quản trị.
-- Chưa có cơ sở dữ liệu, đăng nhập, API hay thanh toán. Không có thư mục `app/api`, không có Supabase/Stripe trong `package.json`.
-- Sản phẩm trên trang chủ được ghi cứng trong code (6 sản phẩm, 4 danh mục). Giá đang là giá tạm.
-- Các ô danh mục và nhiều nút đang là link `href="#"`.
-- Chân trang đang có địa chỉ "Level 5, 123 George St, Sydney NSW 2000" và email "hello@pthfurniture.com.au". Cần xác nhận đây có phải thông tin thật không.
-
-**Lưu ý kỹ thuật nhỏ:** `npm ci` báo lỗi xung đột phiên bản `three` giữa `@google/model-viewer` và dự án. Cài bằng `npm ci --legacy-peer-deps` thì build qua. Cần sửa dứt điểm ở Phase 0.
+**Phase 1:** Trang chủ và bản xem trước dùng chung giao diện. Các trang bộ sưu tập, danh mục, nghề thủ công, câu chuyện và liên hệ có cả tiếng Việt và tiếng Anh. Khách hỏi giá qua Messenger hoặc gọi 0431 091 777. Cấu hình npm trong repo hỗ trợ cài đặt bằng `npm ci`.
 
 ---
 
@@ -35,12 +22,12 @@ Giữ nguyên Next.js + TypeScript + Tailwind + next-intl đang có, chỉ thêm
 | Hosting | Vercel | Triển khai Next.js nhanh, có bản preview cho từng nhánh |
 | Cơ sở dữ liệu, đăng nhập, lưu ảnh | Supabase (Postgres + Auth + Storage) | Có sẵn gói miễn phí để bắt đầu |
 | Kết nối Supabase với Next.js | `@supabase/supabase-js` + `@supabase/ssr` | Cách chuẩn cho App Router |
-| Liên hệ ở Phase 1 | Nút FB Messenger / WhatsApp | Khách nhắn trực tiếp, chưa cần giỏ hàng |
+| Liên hệ ở Phase 1 | Nút FB Messenger / điện thoại | Khách nhắn trực tiếp, chưa cần giỏ hàng |
 | Giỏ hàng phía trình duyệt (Phase 5) | zustand (đã có trong repo) + lưu vào localStorage | Không cần thêm thư viện |
 | Trạng thái đơn, form | Server Actions của Next.js + kiểm tra dữ liệu bằng zod | Ít phụ thuộc, chạy trên Vercel |
 | Thanh toán (nếu có, Phase 5) | Stripe Checkout (AUD) hoặc chuyển khoản | Phổ biến ở Úc, an toàn vì không tự lưu thẻ |
 | Email cập nhật đơn (Phase 6) | Resend hoặc dịch vụ gửi email của Supabase | Gửi cập nhật trạng thái cho khách |
-| Đo lưu lượng (Phase 4) | Vercel Analytics hoặc Google Analytics 4 + sự kiện bấm Messenger/WhatsApp | Biết lượng truy cập và tỷ lệ liên hệ |
+| Đo lưu lượng (Phase 4) | Vercel Analytics hoặc Google Analytics 4 + sự kiện bấm Messenger/điện thoại | Biết lượng truy cập và tỷ lệ liên hệ |
 | Xem sản phẩm 360° (Phase 8) | Three.js hoặc `<model-viewer>` (đã có trong repo) | Tận dụng thư viện sẵn có |
 | Khu quản trị | Trang `/admin` ngay trong cùng dự án Next.js, chỉ tài khoản có quyền admin vào được | Không cần thêm hệ thống riêng |
 
@@ -48,16 +35,16 @@ Giữ nguyên Next.js + TypeScript + Tailwind + next-intl đang có, chỉ thêm
 
 ## 3. Lộ trình theo Phase 1–9
 
-### Phase 0 — Nền móng (đang làm)
+### Phase 0 — Nền móng
 - Chốt trang chủ `/home-preview` làm trang chủ chính cho `/en` và `/vi`.
 - Sửa lỗi cài `npm ci` (xung đột phiên bản `three` với `@google/model-viewer`).
 
 ### Phase 1 — Site outlook (Lên web chạy được)
 - Mục đích: có một web chạy được sớm.
 - Danh sách sản phẩm theo phong cách trang nghiêm, cao cấp, tâm linh, đúng chất đồ thờ.
-- Gắn nút **FB Messenger / WhatsApp** làm CTA chính (chưa mở giỏ hàng để lên web nhanh).
+- Gắn nút **FB Messenger / điện thoại** làm CTA chính (chưa mở giỏ hàng để lên web nhanh).
 - Bổ sung các trang cơ bản để tránh link chết: Liên hệ, Giới thiệu (và các link ở menu/chân trang chưa có trang).
-- Sửa các link `href="#"` trên trang chủ.
+- Liên kết thẻ sản phẩm trên trang chủ với danh mục tương ứng.
 
 ### Phase 2 — Product detail (Chi tiết sản phẩm)
 - Mục đích: khách xem được sản phẩm bằng nhiều ảnh và thông tin chi tiết.
@@ -74,7 +61,7 @@ Giữ nguyên Next.js + TypeScript + Tailwind + next-intl đang có, chỉ thêm
 ### Phase 4 — Marketing & Sales
 - Tối ưu SEO song ngữ cho `/en` và `/vi` (tiêu đề, mô tả, sitemap, thẻ hreflang, dữ liệu có cấu trúc cho sản phẩm).
 - Chạy nội dung Facebook.
-- Gắn công cụ đo lưu lượng và tỷ lệ chuyển đổi (số lần bấm Messenger/WhatsApp).
+- Gắn công cụ đo lưu lượng và tỷ lệ chuyển đổi (số lần bấm Messenger/điện thoại).
 
 ### Phase 4.5 — Referrals
 - Chương trình giới thiệu khách giảm **5%** (bằng mã hoặc link giới thiệu).
@@ -109,7 +96,6 @@ Giữ nguyên Next.js + TypeScript + Tailwind + next-intl đang có, chỉ thêm
 - **Dữ liệu sản phẩm:** chưa có danh sách sản phẩm, giá thật, kích thước, ảnh đầy đủ. Đây là việc dễ làm chậm nhất (Phase 1–2).
 - **Hàng đặt làm theo yêu cầu:** bàn thờ/tủ thờ làm theo kích thước khó bán theo giá cố định; cần quyết định báo giá hay bán giá sẵn.
 - **Giao hàng đồ nặng, cồng kềnh:** phí và cách giao toàn nước Úc cần chốt trước khi tính tiền trong giỏ (Phase 5).
-- **Thông tin liên hệ chưa chốt:** số điện thoại / số WhatsApp, link Messenger, giờ mở cửa, email.
 - **Đánh giá khách hàng:** chỉ dùng phản hồi thật, có sự đồng ý của khách.
 - **Bảo mật:** trang admin và dữ liệu khách phải được khoá đúng (quyền admin, RLS). Khoá bí mật chỉ để trong biến môi trường trên Vercel, không đưa vào code hay GitHub.
 - **Chi phí:** Supabase, Vercel, Stripe và dịch vụ chatbot/email có gói miễn phí lúc đầu nhưng có thể phát sinh phí khi dùng nhiều; cần đồng ý trước khi nâng gói.
@@ -120,9 +106,8 @@ Giữ nguyên Next.js + TypeScript + Tailwind + next-intl đang có, chỉ thêm
 ## 5. Các mục cần chốt theo từng phase
 
 **Phase 0–1**
-1. Số WhatsApp và trang FB Messenger dùng cho nút liên hệ?
-2. Địa chỉ và email ở chân trang có đúng không? Giờ mở cửa?
-3. Danh sách sản phẩm đưa lên ở Phase 1: bao nhiêu món, có hiện giá không?
+1. Giờ tư vấn qua điện thoại có cần công bố không?
+2. Xác nhận tên thương mại cho 8 mẫu đang trưng bày. Khách liên hệ trực tiếp để nhận báo giá.
 
 **Phase 2**
 4. Danh sách sản phẩm thật đầy đủ: giá, ảnh, kích thước, loại gỗ; ai cung cấp?

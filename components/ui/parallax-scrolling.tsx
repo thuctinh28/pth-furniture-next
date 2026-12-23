@@ -1,278 +1,80 @@
 "use client";
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+import { Actions, type Language } from "@/components/layout/Shared";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-// ─── Layered parallax header (adapted from Osmo via 21st.dev) ─────────────────
-// Differences from the original snippet:
-//   • No Lenis instance here — SmoothScrollProvider already runs one globally
-//     and syncs it with ScrollTrigger. A second instance would double-scroll.
-//   • Cleanup is scoped with gsap.context, so other sections' ScrollTriggers
-//     (Hero, Craft…) survive when this component unmounts.
-//   • Osmo CSS classes replaced with Tailwind + PTH tokens (ink / linen / gold).
-//   • Respects prefers-reduced-motion.
-//
-// Layer order, back to front:
-//   1 scene      — full-bleed room photo
-//   2 mid        — optional full-frame transparent layer (light haze, props…)
-//   3 title      — headline, partly hidden behind the product
-//   4 product    — phones: transparent cut-out placed on the floor line by CSS
-//   5 product    — desktop: cut-out on the same pixel grid as the desktop scene
-//
-// The room and the product move by the same number of pixels, so the product
-// never slides off the floor; only the title drifts at its own rate.
-
-gsap.registerPlugin(ScrollTrigger);
-
-export type ParallaxImage = {
-  src: string;
-  alt?: string;
-};
-
-type ParallaxComponentProps = {
-  /** Empty room photo (phones, and desktop when `desktop` is not given). */
-  scene: ParallaxImage;
-  /** Product cut-out, positioned by CSS on the floor line of `scene`. */
-  product: ParallaxImage;
-  /**
-   * Desktop (md+) pair on one pixel grid: `scene` is a finished photo that
-   * already shows the product in the room; `product` is that same product cut
-   * out of it, same size, transparent elsewhere. Both are cropped by
-   * object-cover identically, so the cut-out covers the product exactly and
-   * the title can pass between them.
-   */
-  desktop?: {
-    scene: ParallaxImage;
-    product: ParallaxImage;
-    /** Tailwind top offset for both desktop layers; default "top-[-34%]". */
-    topClassName?: string;
-  };
-  /**
-   * Phone (< md) pair on one pixel grid, like `desktop`, for a 4:3 photo.
-   * The photo is sized by width (230vw, centred) instead of object-cover, so
-   * a product in the middle half of the frame stays whole on a narrow screen.
-   * `wall` / `floor` fill the frame above / below the photo, whose top and
-   * bottom edges fade into them. Replaces `scene` + `product` on phones.
-   */
-  phone?: { scene: ParallaxImage; product: ParallaxImage; wall: string; floor: string };
-  mid?: ParallaxImage;
-  /** Extra classes for the phone scene photo, e.g. a colour grade. */
-  sceneClassName?: string;
-  title?: string;
-  /** Replaces the title's default size + colour classes. */
-  titleClassName?: string;
-  eyebrow?: string;
-  /** Content rendered in the section after the header. */
-  children?: ReactNode;
-};
-
-// How far the room drifts over the header's scroll distance (share of its height).
-const SCENE_SHIFT = 0.7;
-const MID_SHIFT_PERCENT = 55;
-const TITLE_SHIFT_PERCENT = 25;
-const PRODUCT_SCALE = 1.06;
-// Full-frame layers are 117.5% of the 120svh trigger box tall (= 141svh).
-const FRAME_HEIGHT = 1.175;
-
-// Sized in svh, not %, because the stage they sit in spans the header AND the
-// content section, so the photo keeps showing behind the see-through card.
-const frameBase =
-  "pointer-events-none absolute left-0 h-[141svh] w-full max-w-none object-cover will-change-transform";
-// top offsets keep each scene's floor line above the fold at load
-const phoneFrame = `${frameBase} top-[-34.8svh]`;
-const desktopTopDefault = "top-[-40.8svh]";
-// Phone pair: 4:3 photo at 230% of the frame width, centred.
-const phonePhoto =
-  "absolute left-[-65%] top-[33%] h-auto w-[230%] max-w-none";
-const phoneEdgeFade =
-  "linear-gradient(to bottom, transparent 0%, #000 7%, #000 96%, transparent 100%)";
-
-export function ParallaxComponent({
-  scene,
-  product,
-  desktop,
-  phone,
-  mid,
-  sceneClassName = "",
-  title = "Parallax",
-  titleClassName = "text-[clamp(4rem,14vw,14rem)] font-light text-ink/85",
-  eyebrow,
-  children,
-}: ParallaxComponentProps) {
-  const rootRef = useRef<HTMLDivElement>(null);
-
+export function ParallaxComponent({ locale }: Language) {
+  const root = useRef<HTMLElement>(null);
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const ctx = gsap.context(() => {
-      const trigger = root.querySelector<HTMLElement>("[data-parallax-layers]");
-      if (!trigger) return;
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger,
-          start: "0% 0%",
-          end: "100% 0%",
-          scrub: 0,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      const all = (n: string) =>
-        Array.from(root.querySelectorAll<HTMLElement>(`[data-parallax-layer="${n}"]`));
-      // Same pixel shift for every room-bound layer, from the box height so
-      // hidden (display:none) variants get the same value. Recomputed on resize.
-      const roomShift = () => trigger.offsetHeight * FRAME_HEIGHT * SCENE_SHIFT;
-
-      const rooms = [...all("1"), ...all("5")];
-      if (rooms.length) tl.to(rooms, { y: roomShift, ease: "none" }, 0);
-      const mids = all("2");
-      if (mids.length) tl.to(mids, { yPercent: MID_SHIFT_PERCENT, ease: "none" }, 0);
-      const titles = all("3");
-      if (titles.length) tl.to(titles, { yPercent: TITLE_SHIFT_PERCENT, ease: "none" }, 0);
-      const cutouts = all("4");
-      if (cutouts.length) {
-        tl.to(
-          cutouts,
-          { y: roomShift, scale: PRODUCT_SCALE, transformOrigin: "50% 100%", ease: "none" },
-          0,
-        );
-      }
-    }, root);
-
-    return () => ctx.revert();
+    const section = root.current!;
+    const motion = matchMedia(
+      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+    );
+    const update = () => {
+      const distance =
+        section.offsetHeight - section.firstElementChild!.clientHeight;
+      const progress =
+        motion.matches && distance > 0
+          ? Math.min(
+              1,
+              Math.max(
+                0,
+                (section.offsetTop - section.getBoundingClientRect().top) /
+                  distance,
+              ),
+            )
+          : 0;
+      section.style.setProperty("--progress", String(progress));
+      section.classList.toggle("scrolled", progress >= 1 / 3);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    motion.addEventListener("change", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      motion.removeEventListener("change", update);
+    };
   }, []);
-
-  const phoneOnly = desktop ? "md:hidden" : "";
-  const desktopFrame = `${frameBase} ${desktop?.topClassName ?? desktopTopDefault}`;
-
+  const vi = locale === "vi";
   return (
-    <div ref={rootRef} className="relative w-full overflow-hidden bg-ink text-linen">
-      {/* Stage: spans header + content so the scene shows through the card */}
-      <div className="absolute inset-0 overflow-hidden">
-        {/* Scroll trigger box: the header's 120svh, drives every layer */}
-        <div data-parallax-layers aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[120svh]" />
-        <div className="absolute inset-0">
-            {phone ? (
-              <div
-                data-parallax-layer="1"
-                className={`${phoneFrame} ${phoneOnly}`}
-                style={{
-                  background: `linear-gradient(to bottom, ${phone.wall} 50%, ${phone.floor} 50%)`,
-                }}
-              >
-                <img
-                  src={phone.scene.src}
-                  alt={phone.scene.alt ?? ""}
-                  loading="eager"
-                  fetchPriority="high"
-                  className={phonePhoto}
-                  style={{ maskImage: phoneEdgeFade, WebkitMaskImage: phoneEdgeFade }}
-                />
-              </div>
-            ) : (
-              <img
-                src={scene.src}
-                alt={scene.alt ?? ""}
-                loading="eager"
-                fetchPriority="high"
-                data-parallax-layer="1"
-                className={`${phoneFrame} ${sceneClassName} ${phoneOnly}`}
-              />
-            )}
-            {desktop && (
-              <img
-                src={desktop.scene.src}
-                alt={desktop.scene.alt ?? ""}
-                loading="eager"
-                fetchPriority="high"
-                data-parallax-layer="1"
-                className={`${desktopFrame} hidden md:block`}
-              />
-            )}
-            {mid && (
-              <img
-                src={mid.src}
-                alt={mid.alt ?? ""}
-                loading="eager"
-                data-parallax-layer="2"
-                className={phoneFrame}
-              />
-            )}
-            <div
-              data-parallax-layer="3"
-              className={`absolute left-0 top-0 flex h-[100svh] w-full flex-col items-center justify-start px-6 will-change-transform ${
-                // phone pair: drop the title to the altar's back panel so it passes behind
-                phone ? "pt-[31svh] md:pt-[9svh]" : "pt-[9svh]"
-              }`}
-            >
-              {eyebrow && (
-                <p className="mb-4 font-sans text-caption uppercase tracking-[0.3em] text-ink/60">
-                  {eyebrow}
-                </p>
-              )}
-              <h2 className={`text-center font-serif leading-none ${titleClassName}`}>
-                {title}
-              </h2>
-            </div>
-            {desktop && (
-              <img
-                src={desktop.product.src}
-                alt={desktop.product.alt ?? ""}
-                loading="eager"
-                data-parallax-layer="5"
-                className={`${desktopFrame} hidden md:block`}
-              />
-            )}
-            {phone ? (
-              <div data-parallax-layer="5" className={`${phoneFrame} ${phoneOnly}`}>
-                <img
-                  src={phone.product.src}
-                  alt={phone.product.alt ?? ""}
-                  loading="eager"
-                  className={phonePhoto}
-                />
-              </div>
-            ) : (
-              /* Cut-out on the floor line of the phone scene, centred */
-              <div
-                data-parallax-layer="4"
-                className={`pointer-events-none absolute inset-x-0 top-0 flex h-[100svh] items-end justify-center pb-[9svh] will-change-transform ${phoneOnly}`}
-              >
-                <img
-                  src={product.src}
-                  alt={product.alt ?? ""}
-                  loading="eager"
-                  className="h-auto max-h-[62svh] w-[min(78vw,720px)] object-contain drop-shadow-[0_24px_30px_rgba(40,20,10,0.45)]"
-                />
-              </div>
-            )}
+    <section ref={root} className="hero">
+      <div className="stage">
+        <div className="room">
+          <Image
+            fill
+            priority
+            unoptimized
+            src="/images/parallax/room-empty-v3.webp"
+            alt=""
+          />
+          <div className="inscription" aria-hidden="true">
+            <span>PTH HERITAGE ·</span> Cội Nguồn
+          </div>
+          <Image
+            fill
+            priority
+            unoptimized
+            src="/images/parallax/altar-cutout-v3.webp"
+            alt={
+              vi
+                ? "Bàn thờ gỗ hương và bộ đồ thờ bằng đồng"
+                : "Rosewood altar with a brass worship set"
+            }
+          />
         </div>
-        {/* No content: fade the scene out at the bottom */}
-        {!children && (
-          <div className="absolute bottom-0 left-0 z-30 h-[20svh] w-full bg-gradient-to-b from-transparent to-ink" />
-        )}
+        <div className="intro">
+          <p className="kicker">PTH Furniture · Australia</p>
+          <h1>{vi ? "Cội Nguồn · Đồ Thờ Thủ Công" : "Where Heritage Lives"}</h1>
+          <p className="md:hidden my-5">
+            {vi
+              ? "Một góc lặng trong nhà để mỗi ngày ta nhớ về ông bà."
+              : "A quiet place at home to remember those who came before us."}
+          </p>
+          <Actions locale={locale} />
+        </div>
       </div>
-
-      {/* Header spacer: the scene above is absolutely positioned */}
-      <section className="relative min-h-[100svh]" />
-
-      {children && (
-        <section
-          className="relative z-10 flex min-h-[100svh] items-center justify-center px-6 py-ma-md md:px-16"
-          // See-through card: clear at the top, darkens down so text stays
-          // readable while the altar keeps showing behind it.
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(18,12,8,0) 0%, rgba(18,12,8,0.55) 22%, rgba(18,12,8,0.72) 60%, rgba(0,0,0,1) 100%)",
-          }}
-        >
-          {children}
-        </section>
-      )}
-    </div>
+    </section>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
@@ -16,18 +17,18 @@ export type RailProduct = {
   name: string;
   vi?: string;
   price?: string;
-  href?: string;
+  href: string;
 };
 
 type ProductRailProps = {
   id?: string;
   title: string;
   subtitle?: string;
-  allHref?: string;
+  allHref: string;
   products: RailProduct[];
 };
 
-export function ProductRail({ id, title, subtitle, allHref = "#", products }: ProductRailProps) {
+export function ProductRail({ id, title, subtitle, allHref, products }: ProductRailProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -84,11 +85,11 @@ export function ProductRail({ id, title, subtitle, allHref = "#", products }: Pr
           {products.map((p) => (
             <a
               key={p.src}
-              href={p.href ?? "#"}
+              href={p.href}
               className="group w-[72vw] shrink-0 sm:w-[44vw] md:w-[24vw] lg:w-[22vw]"
             >
-              <div className="aspect-square overflow-hidden bg-[#EEEAE5]">
-                <img
+              <div className="relative aspect-square overflow-hidden bg-[#EEEAE5]">
+                <Image fill unoptimized
                   src={p.src}
                   alt={p.name}
                   loading="lazy"

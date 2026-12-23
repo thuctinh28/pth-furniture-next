@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from "react";
 import gsap from "gsap";
@@ -117,8 +118,8 @@ export function RevealSlider({
       className={`relative overflow-hidden ${className}`}
       style={{ ["--p" as string]: "0%", ["--pn" as string]: "0" }}
     >
-      <img src={before.src} alt={before.alt} loading="lazy" draggable={false} className={photo} style={{ objectPosition: focus }} />
-      <img
+      <Image fill unoptimized src={before.src} alt={before.alt} loading="lazy" draggable={false} className={photo} style={{ objectPosition: focus }} />
+      <Image fill unoptimized
         src={after.src}
         alt={after.alt}
         loading="lazy"
@@ -150,7 +151,7 @@ export function RevealSlider({
         ref={handleRef}
         type="button"
         role="slider"
-        aria-label="Compare the empty wall with the altar in place"
+        aria-label={`${beforeLabel} ↔ ${afterLabel}`}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={0}

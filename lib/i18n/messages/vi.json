@@ -12,13 +12,12 @@
     "story": "Câu Chuyện",
     "contact": "Liên Hệ",
     "language": "English",
-    "cart": "Giỏ Hàng",
     "search": "Tìm Kiếm",
     "menuOpen": "Mở menu",
     "menuClose": "Đóng menu"
   },
   "hero": {
-    "eyebrow": "Thành lập 2018 · Hội An, Việt Nam",
+    "eyebrow": "Thành lập 2018 · Đồng Nai, Việt Nam",
     "headline1": "Nội Thất",
     "headline2": "Như Di Sản",
     "headline3": "Sống Mãi",
@@ -32,14 +31,14 @@
   "craft": {
     "eyebrow": "Nghệ Thuật Tạo Tác",
     "headline": "Mỗi Đường Đục Kể Một Câu Chuyện",
-    "body": "Tại những xưởng mộc ở Hội An, các nghệ nhân tài hoa đã tạo hình gỗ qua nhiều thế hệ. Cùng những tư thế đôi tay ấy, cùng loại sơn mài chờ khô chậm rãi ấy, cùng sự kính trọng với thớ gỗ ấy — đây không chỉ là kỹ thuật, mà là di sản được trao truyền.",
+    "body": "Tại những xưởng mộc ở Đồng Nai, các nghệ nhân tài hoa đã tạo hình gỗ qua nhiều thế hệ. Cùng những tư thế đôi tay ấy, cùng loại sơn mài chờ khô chậm rãi ấy, cùng sự kính trọng với thớ gỗ ấy — đây không chỉ là kỹ thuật, mà là di sản được trao truyền.",
     "stat1Value": "40+",
     "stat1Label": "Năm kinh nghiệm",
     "stat2Value": "120",
     "stat2Label": "Giờ thủ công mỗi tác phẩm",
     "stat3Value": "3",
     "stat3Label": "Thế hệ nghệ nhân",
-    "videoCaption": "Nghệ nhân làm việc · Xưởng Hội An",
+    "videoCaption": "Nghệ nhân làm việc · Xưởng Đồng Nai",
     "charsDecoration": "職人"
   },
   "collections": {
@@ -53,7 +52,6 @@
     "filterStorage": "Lưu Trữ",
     "viewProduct": "Xem Chi Tiết",
     "configure": "Tùy Chỉnh",
-    "addToCart": "Thêm Vào Giỏ",
     "viewAll": "Xem Tất Cả Bộ Sưu Tập",
     "charsDecoration": "選品"
   },
@@ -68,14 +66,13 @@
     "arUnsupported": "AR yêu cầu iOS 12+ hoặc Android 8+ với Chrome",
     "saveConfig": "Lưu Cấu Hình",
     "shareConfig": "Chia Sẻ",
-    "addConfigToCart": "Thêm Vào Giỏ",
     "resetConfig": "Đặt Lại",
     "charsDecoration": "設計"
   },
   "story": {
     "eyebrow": "Câu Chuyện Của Chúng Tôi",
     "headline": "Bén Rễ Từ Việt Nam,\nVươn Ra Thế Giới",
-    "body1": "PTH Furniture được sinh ra từ niềm tin rằng những vật phẩm đẹp nhất đều mang trong mình dấu vết của thời gian. Được thành lập tại Hội An — thành phố nơi thương nhân Nhật Bản, thương lái Trung Hoa và nghệ nhân Việt Nam đã cùng nhau hun đúc một mỹ học độc đáo qua bốn thế kỷ — những tác phẩm của chúng tôi được tạo ra trong tinh thần ấy.",
+    "body1": "PTH Furniture mang nghề mộc Đồng Nai đến với những gia đình tại Úc.",
     "body2": "Chúng tôi cộng tác với những thợ mộc bậc thầy, những gia đình đã chạm khắc gỗ teak, gỗ hồng mộc và sơn mài qua nhiều thế hệ. Mỗi mộng nối được đục bằng tay. Mỗi bề mặt được hoàn thiện với sự kiên nhẫn mà chỉ người thợ thấu hiểu di sản mới có được.",
     "body3": "Chúng tôi giao hàng đến Úc, khắp châu Á-Thái Bình Dương và toàn thế giới. Mỗi lần giao hàng đều kèm theo chứng nhận thủ công với tên nghệ nhân chính đã tạo ra tác phẩm của bạn.",
     "cta": "Đọc Câu Chuyện Đầy Đủ",
@@ -103,9 +100,7 @@
     "privacy": "Chính Sách Bảo Mật",
     "terms": "Điều Khoản Dịch Vụ",
     "copyright": "© 2024 PTH Furniture. Bảo lưu mọi quyền.",
-    "madeWith": "Thủ công tại Hội An, Việt Nam",
-    "address": "Level 5, 123 George St, Sydney NSW 2000",
-    "email": "hello@pthfurniture.com.au",
+    "madeWith": "Thủ công tại Đồng Nai, Việt Nam",
     "social": {
       "instagram": "Instagram",
       "pinterest": "Pinterest",

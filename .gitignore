@@ -20,3 +20,4 @@ build/
 
 # Vercel
 .vercel
+.impeccable/hook.cache.json
