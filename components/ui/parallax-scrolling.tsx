@@ -16,7 +16,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 // Layer order, back to front:
 //   1 scene      — full-bleed room photo
 //   2 mid        — optional full-frame transparent layer (light haze, props…)
-//   3 title      — headline, partly hidden behind the product
+//   3 title      — headline, in front of the product (z-20, see below)
 //   4 product    — phones: transparent cut-out placed on the floor line by CSS
 //   5 product    — desktop: cut-out on the same pixel grid as the desktop scene
 //
@@ -151,8 +151,10 @@ export function ParallaxComponent({
 
   return (
     <div ref={rootRef} className="relative w-full overflow-hidden bg-ink text-linen">
-      {/* Stage: spans header + content so the scene shows through the card */}
-      <div className="absolute inset-0 overflow-hidden">
+      {/* Stage: spans header + content so the scene shows through the card.
+          `isolate` keeps the layers' z-index (title 20, fade 30) inside the
+          stage, below the z-10 content section that follows it. */}
+      <div className="absolute inset-0 isolate overflow-hidden">
         {/* Scroll trigger box: the header's 120svh, drives every layer */}
         <div data-parallax-layers aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[120svh]" />
         <div className="absolute inset-0">
@@ -204,8 +206,8 @@ export function ParallaxComponent({
             )}
             <div
               data-parallax-layer="3"
-              className={`absolute left-0 top-0 flex h-[100svh] w-full flex-col items-center justify-start px-6 will-change-transform ${
-                // phone pair: drop the title to the altar's back panel so it passes behind
+              className={`absolute left-0 top-0 z-20 flex h-[100svh] w-full flex-col items-center justify-start px-6 will-change-transform ${
+                // phone pair: sit the title on the altar's top rail
                 phone ? "pt-[31svh] md:pt-[9svh]" : "pt-[9svh]"
               }`}
             >
