@@ -41,6 +41,9 @@ export function ParallaxComponent({ locale }: Language) {
   return (
     <section ref={root} className="hero">
       <div className="stage">
+        {/* .inscription sits above both images via z-index in globals.css, not DOM
+            order — the altar cutout must stay last in the DOM for its alt text
+            to read naturally, so don't rely on reordering to keep it on top. */}
         <div className="room">
           <Image
             fill

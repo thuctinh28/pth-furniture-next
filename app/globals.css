@@ -387,6 +387,7 @@ article h3 {
   position: relative;
   aspect-ratio: 4/3;
   overflow: hidden;
+  isolation: isolate;
 }
 .room img {
   object-fit: cover;
@@ -447,6 +448,7 @@ article h3 {
     display: block;
     position: absolute;
     top: 50%;
+    z-index: 2;
     width: 100%;
     text-align: center;
     white-space: nowrap;
@@ -457,7 +459,7 @@ article h3 {
       Georgia,
       serif;
     opacity: clamp(0, calc(var(--progress) * 3 - 0.15), 1);
-    transform: translateY(max(-42vh, calc(12vh - var(--progress) * 78vh)));
+    transform: translateY(max(-36vh, calc(12vh - var(--progress) * 78vh)));
   }
   .inscription span {
     display: block;
