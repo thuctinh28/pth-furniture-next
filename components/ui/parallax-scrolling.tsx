@@ -89,17 +89,21 @@ const desktopTopDefault = "top-[-40.8svh]";
 // so at scrollY 0 both layers sit inside the first 100svh no matter how tall
 // the stage is overall.
 //
-// Phones: full width via object-contain (object-fit would otherwise zoom past
-// the two lam-gỗ screens either side of the altar) — natural height, so there
-// is no forced box to letterbox.
-// Desktop: the room is a backdrop, so it covers the full first screen
-// edge-to-edge (cropping the sides is fine, there's no black gap); the altar
-// is never cropped (object-contain) and sits in a shorter, lower box so the
-// title always has clear wall above it.
+// The room (backdrop) is the same box on every breakpoint — full width,
+// object-cover, no gaps — so phones look like a smaller copy of desktop
+// instead of a different layout. Its height is 124svh, not 100svh: the GSAP
+// drift below pushes it down by up to ~98.7svh over the hero's scroll range
+// (trigger height × FRAME_HEIGHT × SCENE_SHIFT), and a 100svh-tall box would
+// run out of image before that drift finishes, revealing bg-ink underneath
+// it. 124svh covers the full drift with a small margin.
 const sceneFrame =
-  "pointer-events-none absolute inset-x-0 top-[30svh] h-auto w-full object-contain object-bottom will-change-transform md:top-0 md:h-[100svh] md:object-cover";
+  "pointer-events-none absolute inset-x-0 top-0 h-[124svh] w-full object-cover object-center will-change-transform";
+// The altar is never cropped (object-contain) and sits in a shorter, lower
+// box than the room so the title always has clear wall above it. Scaled per
+// breakpoint since the title's own height (clamp()-based font) differs a lot
+// between a narrow phone and a wide desktop.
 const productFrame =
-  "pointer-events-none absolute inset-x-0 top-[30svh] h-auto w-full object-contain object-bottom will-change-transform md:top-[22svh] md:h-[78svh]";
+  "pointer-events-none absolute inset-x-0 top-[19svh] h-[81svh] w-full object-contain object-bottom will-change-transform md:top-[22svh] md:h-[78svh]";
 // Phone pair: 4:3 photo at 230% of the frame width, centred.
 const phonePhoto =
   "absolute left-[-65%] top-[33%] h-auto w-[230%] max-w-none";
