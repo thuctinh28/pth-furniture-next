@@ -8,11 +8,9 @@
   "nav": {
     "collections": "Bộ Sưu Tập",
     "craftsmanship": "Nghề Thủ Công",
-    "configure": "Tùy Chỉnh",
     "story": "Câu Chuyện",
     "contact": "Liên Hệ",
     "language": "English",
-    "cart": "Giỏ Hàng",
     "search": "Tìm Kiếm",
     "menuOpen": "Mở menu",
     "menuClose": "Đóng menu"
@@ -92,25 +90,14 @@
   "footer": {
     "tagline": "Thủ Công Tại Việt Nam.\nGiao Đến Thế Giới Của Bạn.",
     "collections": "Bộ Sưu Tập",
-    "about": "Về Chúng Tôi",
     "craft": "Nghề Thủ Công",
-    "sustainability": "Bền Vững",
-    "press": "Báo Chí",
-    "care": "Hướng Dẫn Bảo Quản",
-    "shipping": "Vận Chuyển",
-    "returns": "Đổi Trả",
+    "story": "Câu Chuyện",
     "contact": "Liên Hệ",
-    "privacy": "Chính Sách Bảo Mật",
-    "terms": "Điều Khoản Dịch Vụ",
     "copyright": "© 2024 PTH Furniture. Bảo lưu mọi quyền.",
-    "madeWith": "Thủ công tại Hội An, Việt Nam",
-    "address": "Level 5, 123 George St, Sydney NSW 2000",
-    "email": "hello@pthfurniture.com.au",
-    "social": {
-      "instagram": "Instagram",
-      "pinterest": "Pinterest",
-      "youtube": "YouTube"
-    },
+    "madeWith": "Thủ công tại Đồng Nai, Việt Nam",
+    "phone": "0431 091 777",
+    "messenger": "Nhắn tin qua Messenger",
+    "facebook": "Trang Facebook chính thức",
     "charsDecoration": "家"
   },
   "a11y": {

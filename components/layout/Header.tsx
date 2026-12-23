@@ -10,12 +10,14 @@ import { useScrollProgress } from "@/lib/hooks/useScrollProgress";
 import { useUIStore } from "@/lib/store";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
+// In-page anchors — no /collections, /craftsmanship, /story or /contact
+// pages exist yet (Phase 2+), so the nav scrolls to the matching section on
+// this single-page layout instead of linking out to a 404.
 const NAV_LINKS = [
-  { key: "collections", href: "/collections" },
-  { key: "craftsmanship", href: "/craftsmanship" },
-  { key: "configure", href: "/configure" },
-  { key: "story", href: "/story" },
-  { key: "contact", href: "/contact" },
+  { key: "collections", href: "#new" },
+  { key: "craftsmanship", href: "#craft" },
+  { key: "story", href: "#story" },
+  { key: "contact", href: "#contact" },
 ] as const;
 
 // ─── Primary navigation ───────────────────────────────────────────────────────
@@ -125,14 +127,6 @@ export function Header({ locale }: { locale: string }) {
               {locale === "en" ? "語" : "A"}
             </span>
             {t("language")}
-          </button>
-
-          {/* Cart */}
-          <button
-            className="font-sans text-[0.7rem] tracking-[0.18em] uppercase text-ash hover:text-ink transition-colors duration-300"
-            aria-label={t("cart")}
-          >
-            {t("cart")}
           </button>
 
           {/* Mobile menu toggle */}

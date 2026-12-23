@@ -16,7 +16,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 // Layer order, back to front:
 //   1 scene      — full-bleed room photo
 //   2 mid        — optional full-frame transparent layer (light haze, props…)
-//   3 title      — headline, partly hidden behind the product
+//   3 title      — headline, in front of the product (z-20, see below)
 //   4 product    — phones: transparent cut-out placed on the floor line by CSS
 //   5 product    — desktop: cut-out on the same pixel grid as the desktop scene
 //
@@ -82,6 +82,13 @@ const frameBase =
 // top offsets keep each scene's floor line above the fold at load
 const phoneFrame = `${frameBase} top-[-34.8svh]`;
 const desktopTopDefault = "top-[-40.8svh]";
+// Scene + product share one true-to-aspect-ratio frame so the altar cut-out
+// always lines up with the room, on every breakpoint: full width on phones
+// (object-fit would otherwise zoom past the two lam-gỗ screens either side of
+// the altar), height-capped and letterboxed on wide desktops (object-fit would
+// otherwise crop the top of the altar on ultrawide screens). Never cropped.
+const roomFrame =
+  "pointer-events-none absolute left-0 right-0 top-[30svh] mx-auto h-auto w-full object-contain will-change-transform md:inset-0 md:top-auto md:m-auto md:h-[78svh] md:w-auto md:max-w-full";
 // Phone pair: 4:3 photo at 230% of the frame width, centred.
 const phonePhoto =
   "absolute left-[-65%] top-[33%] h-auto w-[230%] max-w-none";
@@ -151,8 +158,10 @@ export function ParallaxComponent({
 
   return (
     <div ref={rootRef} className="relative w-full overflow-hidden bg-ink text-linen">
-      {/* Stage: spans header + content so the scene shows through the card */}
-      <div className="absolute inset-0 overflow-hidden">
+      {/* Stage: spans header + content so the scene shows through the card.
+          `isolate` keeps the layers' z-index (title 20, fade 30) inside the
+          stage, below the z-10 content section that follows it. */}
+      <div className="absolute inset-0 isolate overflow-hidden">
         {/* Scroll trigger box: the header's 120svh, drives every layer */}
         <div data-parallax-layers aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[120svh]" />
         <div className="absolute inset-0">
@@ -180,7 +189,7 @@ export function ParallaxComponent({
                 loading="eager"
                 fetchPriority="high"
                 data-parallax-layer="1"
-                className={`${phoneFrame} ${sceneClassName} ${phoneOnly}`}
+                className={`${roomFrame} ${sceneClassName} ${phoneOnly}`}
               />
             )}
             {desktop && (
@@ -204,8 +213,8 @@ export function ParallaxComponent({
             )}
             <div
               data-parallax-layer="3"
-              className={`absolute left-0 top-0 flex h-[100svh] w-full flex-col items-center justify-start px-6 will-change-transform ${
-                // phone pair: drop the title to the altar's back panel so it passes behind
+              className={`absolute left-0 top-0 z-20 flex h-[100svh] w-full flex-col items-center justify-start px-6 will-change-transform ${
+                // phone pair: sit the title on the altar's top rail
                 phone ? "pt-[31svh] md:pt-[9svh]" : "pt-[9svh]"
               }`}
             >
@@ -237,18 +246,15 @@ export function ParallaxComponent({
                 />
               </div>
             ) : (
-              /* Cut-out on the floor line of the phone scene, centred */
-              <div
+              /* Same frame as the scene (layer 1) above, pixel-for-pixel, so the
+                 cut-out altar lands exactly where the room photo expects it. */
+              <img
+                src={product.src}
+                alt={product.alt ?? ""}
+                loading="eager"
                 data-parallax-layer="4"
-                className={`pointer-events-none absolute inset-x-0 top-0 flex h-[100svh] items-end justify-center pb-[9svh] will-change-transform ${phoneOnly}`}
-              >
-                <img
-                  src={product.src}
-                  alt={product.alt ?? ""}
-                  loading="eager"
-                  className="h-auto max-h-[62svh] w-[min(78vw,720px)] object-contain drop-shadow-[0_24px_30px_rgba(40,20,10,0.45)]"
-                />
-              </div>
+                className={`${roomFrame} drop-shadow-[0_24px_30px_rgba(40,20,10,0.45)] ${phoneOnly}`}
+              />
             )}
         </div>
         {/* No content: fade the scene out at the bottom */}

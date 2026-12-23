@@ -1,37 +1,19 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { SectionNumber } from "@/components/ui/VerticalText";
+
+const FACEBOOK_PAGE = "https://www.facebook.com/p/PTH-Furniture-AU-100092742324604/";
+const MESSENGER = "https://m.me/100092742324604";
 
 export function Footer({ locale }: { locale: string }) {
   const t = useTranslations("footer");
 
-  const columns = [
-    {
-      heading: t("collections"),
-      links: [
-        { label: t("collections"), href: "/collections" },
-        { label: t("craft"), href: "/craftsmanship" },
-        { label: t("sustainability"), href: "/sustainability" },
-        { label: t("press"), href: "/press" },
-      ],
-    },
-    {
-      heading: t("about"),
-      links: [
-        { label: t("about"), href: "/story" },
-        { label: t("care"), href: "/care" },
-        { label: t("shipping"), href: "/shipping" },
-        { label: t("returns"), href: "/returns" },
-      ],
-    },
-    {
-      heading: t("contact"),
-      links: [
-        { label: t("contact"), href: "/contact" },
-        { label: t("privacy"), href: "/privacy" },
-        { label: t("terms"), href: "/terms" },
-      ],
-    },
+  // In-page anchors — no /collections, /craftsmanship, /story or /contact
+  // pages exist yet (Phase 2+); see components/layout/Header.tsx.
+  const links = [
+    { label: t("collections"), href: "#new" },
+    { label: t("craft"), href: "#craft" },
+    { label: t("story"), href: "#story" },
+    { label: t("contact"), href: "#contact" },
   ];
 
   return (
@@ -63,53 +45,50 @@ export function Footer({ locale }: { locale: string }) {
                 </p>
               </div>
 
-              {/* Contact details */}
+              {/* Contact details — real channels only: phone, Messenger, FB page */}
               <div className="space-y-2">
-                <p className="font-sans text-caption text-linen/40 tracking-[0.08em]">{t("address")}</p>
                 <a
-                  href={`mailto:${t("email")}`}
-                  className="font-sans text-caption text-linen/50 hover:text-gold transition-colors duration-300 tracking-[0.08em]"
+                  href="tel:+61431091777"
+                  className="block font-sans text-caption text-linen/50 hover:text-gold transition-colors duration-300 tracking-[0.08em]"
                 >
-                  {t("email")}
+                  {t("phone")}
                 </a>
-              </div>
-
-              {/* Social */}
-              <div className="flex gap-6">
-                {(["instagram", "pinterest", "youtube"] as const).map((s) => (
-                  <a
-                    key={s}
-                    href="#"
-                    className="font-sans text-[0.65rem] tracking-[0.2em] uppercase text-linen/40 hover:text-linen transition-colors duration-300"
-                    aria-label={t(`social.${s}`)}
-                  >
-                    {t(`social.${s}`)}
-                  </a>
-                ))}
+                <a
+                  href={MESSENGER}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block font-sans text-caption text-linen/50 hover:text-gold transition-colors duration-300 tracking-[0.08em]"
+                >
+                  {t("messenger")}
+                </a>
+                <a
+                  href={FACEBOOK_PAGE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block font-sans text-caption text-linen/50 hover:text-gold transition-colors duration-300 tracking-[0.08em]"
+                >
+                  {t("facebook")}
+                </a>
               </div>
             </div>
 
-            {/* Link columns */}
-            <div className="grid grid-cols-3 gap-8">
-              {columns.map((col) => (
-                <div key={col.heading} className="space-y-6">
-                  <p className="font-sans text-caption tracking-[0.25em] uppercase text-linen/30">
-                    {col.heading}
-                  </p>
-                  <ul className="space-y-3">
-                    {col.links.map(({ label, href }) => (
-                      <li key={href}>
-                        <Link
-                          href={`/${locale}${href}`}
-                          className="font-sans text-body-sm text-linen/60 hover:text-linen transition-colors duration-300"
-                        >
-                          {label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+            {/* Nav column — same in-page anchors as the header */}
+            <div className="space-y-6">
+              <p className="font-sans text-caption tracking-[0.25em] uppercase text-linen/30">
+                {t("collections")}
+              </p>
+              <ul className="space-y-3">
+                {links.map(({ label, href }) => (
+                  <li key={href}>
+                    <Link
+                      href={`/${locale}${href}`}
+                      className="font-sans text-body-sm text-linen/60 hover:text-linen transition-colors duration-300"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
 
           </div>

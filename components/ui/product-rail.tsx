@@ -15,7 +15,8 @@ export type RailProduct = {
   src: string;
   name: string;
   vi?: string;
-  price?: string;
+  /** Inquiry-based pricing: a short line instead of a dollar figure. */
+  note?: string;
   href?: string;
 };
 
@@ -97,7 +98,7 @@ export function ProductRail({ id, title, subtitle, allHref = "#", products }: Pr
               </div>
               <p className="mt-4 font-sans text-base font-medium">{p.name}</p>
               {p.vi && <p className="font-vietnamese text-sm text-ash">{p.vi}</p>}
-              {p.price && <p className="mt-1 font-sans text-base">{p.price}</p>}
+              {p.note && <p className="mt-1 font-sans text-base">{p.note}</p>}
             </a>
           ))}
         </div>

@@ -5,13 +5,14 @@ import { ProductRail } from "@/components/ui/product-rail";
 const ALTAR_ALT = "Carved rosewood altar table with brass worship set";
 const IMG = "/images/preview";
 
+// Inquiry-based, no prices: every card asks for a quote instead (see #contact).
 const products = [
-  { src: "p1", name: "Rosewood Altar Table, Brass Set", vi: "Bàn thờ gỗ hương", price: "4,890" },
-  { src: "p3", name: "Small Shrine with Brass Set", vi: "Am thờ kèm bộ đồng", price: "1,980" },
-  { src: "p4", name: "Hand-carved Shrine, Laughing Buddha", vi: "Am thờ Di Lặc", price: "2,450" },
-  { src: "p5", name: "Altar Desk & Side Shrine", vi: "Bàn thờ và am thờ", price: "3,120" },
-  { src: "p7", name: "Golden Teak Shrine", vi: "Am thờ gỗ gõ", price: "2,190" },
-  { src: "p8", name: "Galloping Horse Sculpture", vi: "Tượng ngựa phi", price: "1,650" },
+  { src: "p1", name: "Rosewood Altar Table, Brass Set", vi: "Bàn thờ gỗ hương" },
+  { src: "p3", name: "Small Shrine with Brass Set", vi: "Am thờ kèm bộ đồng" },
+  { src: "p4", name: "Hand-carved Shrine, Laughing Buddha", vi: "Am thờ Di Lặc" },
+  { src: "p5", name: "Altar Desk & Side Shrine", vi: "Bàn thờ và am thờ" },
+  { src: "p7", name: "Golden Teak Shrine", vi: "Am thờ gỗ gõ" },
+  { src: "p8", name: "Galloping Horse Sculpture", vi: "Tượng ngựa phi" },
 ];
 
 const categories = [
@@ -26,7 +27,7 @@ const categories = [
 const promises = [
   { src: "s1", en: "Delivered Australia-wide", vi: "Giao hàng toàn nước Úc", cta: "Delivery details" },
   { src: "s2", en: "Made to your measurements", vi: "Đặt kích thước theo nhà bạn", cta: "Start a custom order" },
-  { src: "s3", en: "Solid timber, guaranteed", vi: "Gỗ thật, có bảo hành", cta: "Our guarantee" },
+  { src: "s3", en: "Solid, hand-finished timber", vi: "Gỗ thật, hoàn thiện thủ công", cta: "Ask us" },
 ];
 
 const journal = [
@@ -46,24 +47,16 @@ function Eyebrow({ children, className = "" }: { children: React.ReactNode; clas
 export default function HomeContent() {
   return (
     <main className="bg-linen-80 text-ink-80">
-      {/* 1 — Signature parallax hero (kept instead of a slideshow) */}
+      {/* 1 — Signature parallax hero (kept instead of a slideshow).
+          Single scene/product pair (no desktop/phone variants) — the two-wall
+          lam-gỗ room photo frames the altar the same way at every width, so
+          there is nothing to re-align between breakpoints. */}
       <ParallaxComponent
         title="Cội Nguồn"
         // Solid antique gold + soft warm shadow so it lifts off the wall
         titleClassName="font-normal text-[#C2913F] whitespace-nowrap text-[clamp(3.5rem,17vw,16.5rem)] [text-shadow:0_2px_0_rgba(90,55,15,0.35),0_6px_24px_rgba(50,28,6,0.45)]"
-        scene={{ src: "/images/parallax/room.webp" }}
-        product={{ src: "/images/parallax/altar-relit.webp", alt: ALTAR_ALT }}
-        phone={{
-          scene: { src: "/images/parallax/room-nano.webp" },
-          product: { src: "/images/parallax/altar-layer-nano.webp", alt: ALTAR_ALT },
-          wall: "#837a6b",
-          floor: "#60351b",
-        }}
-        desktop={{
-          scene: { src: "/images/parallax/room-nano.webp" },
-          product: { src: "/images/parallax/altar-layer-nano.webp", alt: ALTAR_ALT },
-          topClassName: "top-[-37.2svh]",
-        }}
+        scene={{ src: "/images/parallax/room-empty-v3.webp" }}
+        product={{ src: "/images/parallax/altar-cutout-v3.webp", alt: ALTAR_ALT }}
       >
         <div className="mx-auto max-w-2xl space-y-8 text-center">
           <Eyebrow className="text-gold">Where Heritage Lives · Nơi cội nguồn ở lại</Eyebrow>
@@ -85,18 +78,20 @@ export default function HomeContent() {
         id="new"
         title="New Arrivals"
         subtitle="Hàng mới về"
+        allHref="#collections"
         products={products.map((p) => ({
           src: `${IMG}/${p.src}.webp`,
           name: p.name,
           vi: p.vi,
-          price: `$${p.price} AUD`,
+          note: "Ask for a quote · Liên hệ báo giá",
+          href: "#contact",
         }))}
       />
 
       {/* 3 — Shop by category: four tall tiles */}
-      <section className="grid grid-cols-2 md:grid-cols-4">
+      <section id="collections" className="grid grid-cols-2 md:grid-cols-4">
         {categories.map((c) => (
-          <a key={c.src} href="#" className="group relative aspect-[3/5] overflow-hidden">
+          <a key={c.src} href="#new" className="group relative aspect-[3/5] overflow-hidden">
             <img
               src={`${IMG}/${c.src}.webp`}
               alt={c.en}
@@ -137,7 +132,7 @@ export default function HomeContent() {
       {/* 5 — Workshop story: split, photo left (no overlay), copy right on linen.
           Photo is an AI illustration (source: OneDrive/PTH/workshop); swap for a
           real workshop photo when PTH has one. Later: 3-step strip (timber, carve, finish). */}
-      <section className="grid bg-linen-90 md:grid-cols-[3fr_2fr]">
+      <section id="craft" className="grid bg-linen-90 md:grid-cols-[3fr_2fr]">
         <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto md:min-h-[80svh]">
           <img
             src={`${IMG}/workshop-hands.webp`}
@@ -156,7 +151,7 @@ export default function HomeContent() {
             Every altar is cut, carved and lacquered by hand by Vietnamese artisans, then shipped to your door.
           </p>
           <a
-            href="#"
+            href="#story"
             className="mt-9 self-start border border-ink/60 px-8 py-4 font-sans text-sm uppercase tracking-[0.2em] text-ink transition-colors hover:bg-ink hover:text-linen"
           >
             Read the story
@@ -164,24 +159,27 @@ export default function HomeContent() {
         </div>
       </section>
 
-      {/* 6 — Consultation: dark rosewood split
-          TODO(PTH): show the shop phone number and a Zalo QR code directly on
-          this panel once the number and QR image are supplied. */}
-      <section className="grid md:grid-cols-2">
+      {/* 6 — Consultation: dark rosewood split */}
+      <section id="contact" className="grid md:grid-cols-2">
         <div className="flex flex-col justify-end bg-[#3A2317] px-6 py-16 text-linen md:px-16 md:py-24">
           <Eyebrow className="text-gold-light">Book an altar consultation</Eyebrow>
           <p className="mt-5 max-w-lg font-serif text-3xl leading-snug md:text-4xl">
-            We help you choose the size, timber and placement for your altar, in person, by video or on Zalo.
+            We help you choose the size, timber and placement for your altar, in person, by video or on Facebook Messenger.
           </p>
           <p className="mt-3 max-w-lg font-vietnamese text-base text-linen/75">
             Tư vấn kích thước, loại gỗ và vị trí đặt bàn thờ, miễn phí.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <a href="#" className="bg-gold px-7 py-4 font-sans text-sm font-medium uppercase tracking-[0.18em] text-ink hover:bg-gold-light">
-              Book a call
+            <a href="tel:+61431091777" className="bg-gold px-7 py-4 font-sans text-sm font-medium uppercase tracking-[0.18em] text-ink hover:bg-gold-light">
+              Call 0431 091 777
             </a>
-            <a href="#" className="border border-linen/50 px-7 py-4 font-sans text-sm uppercase tracking-[0.18em] hover:bg-linen hover:text-ink">
-              Chat on Zalo
+            <a
+              href="https://m.me/100092742324604"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-linen/50 px-7 py-4 font-sans text-sm uppercase tracking-[0.18em] hover:bg-linen hover:text-ink"
+            >
+              Message on Messenger
             </a>
           </div>
         </div>
@@ -204,7 +202,7 @@ export default function HomeContent() {
               <img src={`${IMG}/${s.src}.webp`} alt="" loading="lazy" className="mx-auto h-36 w-36 rounded-full object-cover" />
               <p className="mt-5 font-serif text-2xl">{s.en}</p>
               <p className="font-vietnamese text-base text-ash">{s.vi}</p>
-              <a href="#" className="mt-3 inline-block font-sans text-base underline underline-offset-4">
+              <a href="#contact" className="mt-3 inline-block font-sans text-base underline underline-offset-4">
                 {s.cta} →
               </a>
             </div>
@@ -212,18 +210,32 @@ export default function HomeContent() {
         </div>
       </section>
 
-      {/* 8 — Journal */}
+      {/* 8 — Journal: no blog yet, so these open the real PTH Facebook Page
+          instead of a 404 — it's where this kind of post actually lives today. */}
       <section className="px-4 py-20 md:px-10 md:py-28">
         <div className="mx-auto flex max-w-[1440px] items-end justify-between">
           <div>
             <h2 className="font-serif text-4xl font-light md:text-5xl">The Journal</h2>
             <p className="mt-1 font-vietnamese text-base text-ash">Cẩm nang thờ cúng</p>
           </div>
-          <a href="#" className="font-sans text-base underline underline-offset-4">All articles</a>
+          <a
+            href="https://www.facebook.com/p/PTH-Furniture-AU-100092742324604/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-sans text-base underline underline-offset-4"
+          >
+            All articles
+          </a>
         </div>
         <div className="mx-auto mt-10 grid max-w-[1440px] gap-8 md:grid-cols-3">
           {journal.map((j) => (
-            <a key={j.src} href="#" className="group">
+            <a
+              key={j.src}
+              href="https://www.facebook.com/p/PTH-Furniture-AU-100092742324604/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group"
+            >
               <div className="aspect-[4/5] overflow-hidden">
                 <img src={`${IMG}/${j.src}.webp`} alt="" loading="lazy" className="h-full w-full object-cover object-bottom transition-transform duration-700 group-hover:scale-[1.04]" />
               </div>
@@ -236,7 +248,7 @@ export default function HomeContent() {
       </section>
 
       {/* 9 — Brand story overlay */}
-      <section className="relative h-[70svh] min-h-[480px] overflow-hidden">
+      <section id="story" className="relative h-[70svh] min-h-[480px] overflow-hidden">
         <img src="/images/parallax/room-nano.webp" alt="" loading="lazy" className="h-full w-full object-cover object-[50%_60%]" />
         <div className="absolute inset-0 bg-gradient-to-l from-black/70 via-black/30 to-transparent" />
         <div className="absolute inset-0 flex items-center justify-end px-6 md:px-20">
@@ -246,7 +258,7 @@ export default function HomeContent() {
               PTH Furniture brings Vietnamese altar craft to Australian families: solid timber, hand
               carving, and pieces made to be passed down.
             </p>
-            <a href="#" className="mt-8 inline-block bg-linen px-8 py-4 font-sans text-sm uppercase tracking-[0.2em] text-ink hover:bg-gold">
+            <a href="#new" className="mt-8 inline-block bg-linen px-8 py-4 font-sans text-sm uppercase tracking-[0.2em] text-ink hover:bg-gold">
               Shop all
             </a>
           </div>

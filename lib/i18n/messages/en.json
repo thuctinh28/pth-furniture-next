@@ -8,11 +8,9 @@
   "nav": {
     "collections": "Collections",
     "craftsmanship": "Craftsmanship",
-    "configure": "Configure",
     "story": "Our Story",
     "contact": "Contact",
     "language": "Tiếng Việt",
-    "cart": "Cart",
     "search": "Search",
     "menuOpen": "Open menu",
     "menuClose": "Close menu"
@@ -92,25 +90,14 @@
   "footer": {
     "tagline": "Handcrafted in Việt Nam.\nDelivered to Your World.",
     "collections": "Collections",
-    "about": "About",
     "craft": "Craftsmanship",
-    "sustainability": "Sustainability",
-    "press": "Press",
-    "care": "Care Guide",
-    "shipping": "Shipping",
-    "returns": "Returns",
+    "story": "Our Story",
     "contact": "Contact",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service",
     "copyright": "© 2024 PTH Furniture. All rights reserved.",
-    "madeWith": "Crafted with care in Hội An, Việt Nam",
-    "address": "Level 5, 123 George St, Sydney NSW 2000",
-    "email": "hello@pthfurniture.com.au",
-    "social": {
-      "instagram": "Instagram",
-      "pinterest": "Pinterest",
-      "youtube": "YouTube"
-    },
+    "madeWith": "Crafted with care in Đồng Nai, Việt Nam",
+    "phone": "0431 091 777",
+    "messenger": "Message on Messenger",
+    "facebook": "Official Facebook Page",
     "charsDecoration": "家"
   },
   "a11y": {
