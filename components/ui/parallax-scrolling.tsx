@@ -82,13 +82,6 @@ const frameBase =
 // top offsets keep each scene's floor line above the fold at load
 const phoneFrame = `${frameBase} top-[-34.8svh]`;
 const desktopTopDefault = "top-[-40.8svh]";
-// Scene + product share one true-to-aspect-ratio frame so the altar cut-out
-// always lines up with the room, on every breakpoint: full width on phones
-// (object-fit would otherwise zoom past the two lam-gỗ screens either side of
-// the altar), height-capped and letterboxed on wide desktops (object-fit would
-// otherwise crop the top of the altar on ultrawide screens). Never cropped.
-const roomFrame =
-  "pointer-events-none absolute left-0 right-0 top-[30svh] mx-auto h-auto w-full object-contain will-change-transform md:inset-0 md:top-auto md:m-auto md:h-[78svh] md:w-auto md:max-w-full";
 // Phone pair: 4:3 photo at 230% of the frame width, centred.
 const phonePhoto =
   "absolute left-[-65%] top-[33%] h-auto w-[230%] max-w-none";
@@ -189,7 +182,7 @@ export function ParallaxComponent({
                 loading="eager"
                 fetchPriority="high"
                 data-parallax-layer="1"
-                className={`${roomFrame} ${sceneClassName} ${phoneOnly}`}
+                className={`${phoneFrame} ${sceneClassName} ${phoneOnly}`}
               />
             )}
             {desktop && (
@@ -246,15 +239,18 @@ export function ParallaxComponent({
                 />
               </div>
             ) : (
-              /* Same frame as the scene (layer 1) above, pixel-for-pixel, so the
-                 cut-out altar lands exactly where the room photo expects it. */
-              <img
-                src={product.src}
-                alt={product.alt ?? ""}
-                loading="eager"
+              /* Cut-out on the floor line of the phone scene, centred */
+              <div
                 data-parallax-layer="4"
-                className={`${roomFrame} drop-shadow-[0_24px_30px_rgba(40,20,10,0.45)] ${phoneOnly}`}
-              />
+                className={`pointer-events-none absolute inset-x-0 top-0 flex h-[100svh] items-end justify-center pb-[9svh] will-change-transform ${phoneOnly}`}
+              >
+                <img
+                  src={product.src}
+                  alt={product.alt ?? ""}
+                  loading="eager"
+                  className="h-auto max-h-[62svh] w-[min(78vw,720px)] object-contain drop-shadow-[0_24px_30px_rgba(40,20,10,0.45)]"
+                />
+              </div>
             )}
         </div>
         {/* No content: fade the scene out at the bottom */}

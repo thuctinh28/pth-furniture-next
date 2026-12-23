@@ -47,16 +47,24 @@ function Eyebrow({ children, className = "" }: { children: React.ReactNode; clas
 export default function HomeContent() {
   return (
     <main className="bg-linen-80 text-ink-80">
-      {/* 1 — Signature parallax hero (kept instead of a slideshow).
-          Single scene/product pair (no desktop/phone variants) — the two-wall
-          lam-gỗ room photo frames the altar the same way at every width, so
-          there is nothing to re-align between breakpoints. */}
+      {/* 1 — Signature parallax hero (kept instead of a slideshow) */}
       <ParallaxComponent
         title="Cội Nguồn"
         // Solid antique gold + soft warm shadow so it lifts off the wall
         titleClassName="font-normal text-[#C2913F] whitespace-nowrap text-[clamp(3.5rem,17vw,16.5rem)] [text-shadow:0_2px_0_rgba(90,55,15,0.35),0_6px_24px_rgba(50,28,6,0.45)]"
-        scene={{ src: "/images/parallax/room-empty-v3.webp" }}
-        product={{ src: "/images/parallax/altar-cutout-v3.webp", alt: ALTAR_ALT }}
+        scene={{ src: "/images/parallax/room.webp" }}
+        product={{ src: "/images/parallax/altar-relit.webp", alt: ALTAR_ALT }}
+        phone={{
+          scene: { src: "/images/parallax/room-nano.webp" },
+          product: { src: "/images/parallax/altar-layer-nano.webp", alt: ALTAR_ALT },
+          wall: "#837a6b",
+          floor: "#60351b",
+        }}
+        desktop={{
+          scene: { src: "/images/parallax/room-nano.webp" },
+          product: { src: "/images/parallax/altar-layer-nano.webp", alt: ALTAR_ALT },
+          topClassName: "top-[-37.2svh]",
+        }}
       >
         <div className="mx-auto max-w-2xl space-y-8 text-center">
           <Eyebrow className="text-gold">Where Heritage Lives · Nơi cội nguồn ở lại</Eyebrow>
