@@ -89,21 +89,21 @@ const desktopTopDefault = "top-[-40.8svh]";
 // so at scrollY 0 both layers sit inside the first 100svh no matter how tall
 // the stage is overall.
 //
-// The room (backdrop) is the same box on every breakpoint — full width,
-// object-cover, no gaps — so phones look like a smaller copy of desktop
-// instead of a different layout. Its height is 124svh, not 100svh: the GSAP
-// drift below pushes it down by up to ~98.7svh over the hero's scroll range
-// (trigger height × FRAME_HEIGHT × SCENE_SHIFT), and a 100svh-tall box would
-// run out of image before that drift finishes, revealing bg-ink underneath
-// it. 124svh covers the full drift with a small margin.
+// This is the exact crop/zoom from the approved build: phones show the full
+// photo at its natural width (both lam-gỗ screens stay in frame, same box as
+// the altar so the two line up); desktop covers the first screen edge-to-edge
+// with object-cover. Do NOT grow these heights to "fix" gaps — object-cover's
+// zoom is driven by the box height, so a taller box zooms in more and pushes
+// the altar's legs/the floor below the fold. Gaps are handled separately by
+// the static blurred backdrop below, not by resizing these.
 const sceneFrame =
-  "pointer-events-none absolute inset-x-0 top-0 h-[124svh] w-full object-cover object-center will-change-transform";
+  "pointer-events-none absolute inset-x-0 top-[30svh] h-auto w-full object-contain object-bottom will-change-transform md:top-0 md:h-[100svh] md:object-cover";
 // The altar is never cropped (object-contain) and sits in a shorter, lower
 // box than the room so the title always has clear wall above it. Scaled per
 // breakpoint since the title's own height (clamp()-based font) differs a lot
 // between a narrow phone and a wide desktop.
 const productFrame =
-  "pointer-events-none absolute inset-x-0 top-[19svh] h-[81svh] w-full object-contain object-bottom will-change-transform md:top-[22svh] md:h-[78svh]";
+  "pointer-events-none absolute inset-x-0 top-[30svh] h-auto w-full object-contain object-bottom will-change-transform md:top-[22svh] md:h-[78svh]";
 // Phone pair: 4:3 photo at 230% of the frame width, centred.
 const phonePhoto =
   "absolute left-[-65%] top-[33%] h-auto w-[230%] max-w-none";
@@ -183,6 +183,26 @@ export function ParallaxComponent({
       <div className="absolute inset-0 isolate overflow-hidden">
         {/* Scroll trigger box: the header's 120svh, drives every layer */}
         <div data-parallax-layers aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[120svh]" />
+        {/* Static blurred backdrop — never tagged as a parallax layer, so it
+            never moves. It sits behind the sharp scene/altar for two reasons:
+            on phones, the sharp photo is shown at its natural (unscaled)
+            width so both lam-gỗ screens and the altar keep their real
+            proportions — that leaves room above/below it, which this fills
+            with the same photo instead of flat cream. On desktop, the sharp
+            scene drifts down during the hero's scroll and runs out of image
+            a bit over 20svh before the drift finishes (its crop/zoom at rest
+            must match the approved build exactly, so it can't just be made
+            taller — see sceneFrame above); this backdrop is tall enough to
+            cover that entire gap, so bg-ink is never revealed underneath. */}
+        {!phone && (
+          <img
+            src={scene.src}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[220svh] w-full scale-125 object-cover object-top blur-3xl will-change-transform"
+          />
+        )}
         <div className="absolute inset-0">
             {phone ? (
               <div
